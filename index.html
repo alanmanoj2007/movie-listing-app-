@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineSearch — Find Any Movie</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">CineSearch</span>
+      </div>
+      <p class="tagline">Discover movies instantly</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search for a movie title…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="searchBtn" class="search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div class="search-hints">
+        <span>Try:</span>
+        <button class="hint-pill" data-query="Inception">Inception</button>
+        <button class="hint-pill" data-query="The Dark Knight">Dark Knight</button>
+        <button class="hint-pill" data-query="Interstellar">Interstellar</button>
+        <button class="hint-pill" data-query="Dune">Dune</button>
+      </div>
+    </section>
+
+    <section id="statusSection" class="status-section hidden">
+      <div id="statusMessage" class="status-message"></div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-meta">
+        <span id="resultsCount" class="results-count"></span>
+      </div>
+      <div id="movieGrid" class="movie-grid"></div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div class="empty-icon">🎥</div>
+      <h2>Your next watch is one search away</h2>
+      <p>Type a movie title above to get started.</p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="movieModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Powered by <a href="https://www.omdbapi.com" target="_blank" rel="noopener">OMDb API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
